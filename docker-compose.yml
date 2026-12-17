@@ -1,0 +1,50 @@
+services:
+  web:
+    build:
+      context: .
+      target: development
+    init: true
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    environment:
+      NODE_ENV: development
+      NEXT_TELEMETRY_DISABLED: "1"
+      DATABASE_URL: postgresql://saraburi:saraburi_dev_password@postgres:5432/saraburi_food_surplus
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:${APP_PORT:-3000}}
+      APP_ALLOWED_ORIGINS: ${APP_ALLOWED_ORIGINS:-http://localhost:${APP_PORT:-3000},http://127.0.0.1:${APP_PORT:-3000}}
+      WATCHPACK_POLLING: "true"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - .:/app
+      - web_node_modules:/app/node_modules
+      - web_next:/app/.next
+    command: sh -c "npm ci --no-audit --no-fund && npm run db:migrate && npm run data:ensure && exec npm run dev -- --hostname 0.0.0.0"
+  postgres:
+    image: postgres:16-alpine
+    container_name: saraburi_food_surplus_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: saraburi_food_surplus
+      POSTGRES_USER: saraburi
+      POSTGRES_PASSWORD: saraburi_dev_password
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saraburi -d saraburi_food_surplus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/views.sql:/docker-entrypoint-initdb.d/02-views.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/03-seed.sql:ro
+      - ./db/migrations/001-field-use.sql:/docker-entrypoint-initdb.d/04-field-use.sql:ro
+
+volumes:
+  pgdata:
+  web_node_modules:
+  web_next:

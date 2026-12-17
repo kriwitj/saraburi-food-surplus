@@ -1,0 +1,37 @@
+# Local Wi-Fi testing only. Requires Compose 2.24.4+ for !override.
+# Run together with docker-compose.yml, using scripts/start-local-https.ps1.
+services:
+  web:
+    ports: !override
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      APP_ORIGIN: https://${LAN_IP:?Set LAN_IP with the Wi-Fi IPv4}:${HTTPS_PORT:-8443}
+      APP_ALLOWED_ORIGINS: https://localhost:${HTTPS_PORT:-8443}
+      SFS_TRUST_PROXY_CLIENT_IP: "true"
+      SESSION_COOKIE_SECURE: "true"
+  https:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${LAN_IP}:${HTTPS_PORT:-8443}:443"
+      - "127.0.0.1:${HTTPS_PORT:-8443}:443"
+      - "${LAN_IP}:${CERT_HTTP_PORT:-8080}:80"
+    environment:
+      LAN_IP: ${LAN_IP}
+      HTTPS_PORT: ${HTTPS_PORT:-8443}
+    volumes:
+      - ./ops/local-https/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./.local-https:/certs:ro
+      - lan_caddy_data:/data
+      - lan_caddy_config:/config
+    depends_on:
+      web:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  lan_caddy_data:
+  lan_caddy_config:

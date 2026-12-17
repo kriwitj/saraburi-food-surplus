@@ -1,0 +1,2235 @@
+[
+  {
+    "id": 10,
+    "name": {
+      "th": "สระบุรี",
+      "en": "Saraburi"
+    },
+    "prefix": null,
+    "geography_id": 2,
+    "created_at": "2019-08-09T03:33:09.000+07:00",
+    "updated_at": "2025-09-20T06:31:26.000+07:00",
+    "deleted_at": null,
+    "districts": [
+      {
+        "id": 1901,
+        "name": {
+          "th": "เมืองสระบุรี",
+          "en": "Mueang Saraburi"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190101,
+            "zip_code": 18000,
+            "name": {
+              "th": "ปากเพรียว",
+              "en": "Pak Phriao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.527,
+            "long": 100.915,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190105,
+            "zip_code": 18000,
+            "name": {
+              "th": "ดาวเรือง",
+              "en": "Dao Rueang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.563,
+            "long": 100.901,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190106,
+            "zip_code": 18000,
+            "name": {
+              "th": "นาโฉง",
+              "en": "Na Chong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.529,
+            "long": 100.886,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190107,
+            "zip_code": 18000,
+            "name": {
+              "th": "โคกสว่าง",
+              "en": "Khok Sawang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.51,
+            "long": 100.886,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190108,
+            "zip_code": 18000,
+            "name": {
+              "th": "หนองโน",
+              "en": "Nong No"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.489,
+            "long": 100.861,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190109,
+            "zip_code": 18000,
+            "name": {
+              "th": "หนองยาว",
+              "en": "Nong Yao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.472,
+            "long": 100.89,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190110,
+            "zip_code": 18000,
+            "name": {
+              "th": "ปากข้าวสาร",
+              "en": "Pak Khao San"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.49,
+            "long": 100.913,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190111,
+            "zip_code": 18000,
+            "name": {
+              "th": "หนองปลาไหล",
+              "en": "Nong Pla Lai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.456,
+            "long": 100.962,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190112,
+            "zip_code": 18000,
+            "name": {
+              "th": "กุดนกเปล้า",
+              "en": "Kut Nok Plao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.502,
+            "long": 100.976,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190113,
+            "zip_code": 18000,
+            "name": {
+              "th": "ตลิ่งชัน",
+              "en": "Taling Chan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.544,
+            "long": 100.956,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190114,
+            "zip_code": 18000,
+            "name": {
+              "th": "ตะกุด",
+              "en": "Takut"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1901,
+            "lat": 14.553,
+            "long": 100.933,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1902,
+        "name": {
+          "th": "แก่งคอย",
+          "en": "Kaeng Khoi"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190201,
+            "zip_code": 18110,
+            "name": {
+              "th": "แก่งคอย",
+              "en": "Kaeng Khoi"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.586,
+            "long": 101.002,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190202,
+            "zip_code": 18260,
+            "name": {
+              "th": "ทับกวาง",
+              "en": "Thap Kwang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.605,
+            "long": 101.095,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190203,
+            "zip_code": 18110,
+            "name": {
+              "th": "ตาลเดี่ยว",
+              "en": "Tan Diao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.552,
+            "long": 101.015,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190204,
+            "zip_code": 18110,
+            "name": {
+              "th": "ห้วยแห้ง",
+              "en": "Huai Haeng"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.477,
+            "long": 101.004,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190205,
+            "zip_code": 18110,
+            "name": {
+              "th": "ท่าคล้อ",
+              "en": "Tha Khlo"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.712,
+            "long": 100.993,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190206,
+            "zip_code": 18110,
+            "name": {
+              "th": "หินซ้อน",
+              "en": "Hin Son"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.753,
+            "long": 101.033,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190207,
+            "zip_code": 18110,
+            "name": {
+              "th": "บ้านธาตุ",
+              "en": "Ban That"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.626,
+            "long": 100.997,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190208,
+            "zip_code": 18110,
+            "name": {
+              "th": "บ้านป่า",
+              "en": "Ban Pa"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.622,
+            "long": 101.029,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190209,
+            "zip_code": 18110,
+            "name": {
+              "th": "ท่าตูม",
+              "en": "Tha Tum"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.662,
+            "long": 100.993,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190210,
+            "zip_code": 18110,
+            "name": {
+              "th": "ชะอม",
+              "en": "Cha-om"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.418,
+            "long": 101.134,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190211,
+            "zip_code": 18110,
+            "name": {
+              "th": "สองคอน",
+              "en": "Song Khon"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.636,
+            "long": 100.968,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190212,
+            "zip_code": 18110,
+            "name": {
+              "th": "เตาปูน",
+              "en": "Tao Pun"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.603,
+            "long": 100.956,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190213,
+            "zip_code": 18110,
+            "name": {
+              "th": "ชำผักแพว",
+              "en": "Cham Phak Phaeo"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.529,
+            "long": 101.09,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190215,
+            "zip_code": 18110,
+            "name": {
+              "th": "ท่ามะปราง",
+              "en": "Tha Maprang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1902,
+            "lat": 14.483,
+            "long": 101.103,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1903,
+        "name": {
+          "th": "หนองแค",
+          "en": "Nong Khae"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190301,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองแค",
+              "en": "Nong Khae"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.337,
+            "long": 100.869,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190302,
+            "zip_code": 18140,
+            "name": {
+              "th": "กุ่มหัก",
+              "en": "Kum Hak"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.312,
+            "long": 100.863,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190303,
+            "zip_code": 18250,
+            "name": {
+              "th": "คชสิทธิ์",
+              "en": "Khotchasit"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.391,
+            "long": 100.807,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190304,
+            "zip_code": 18250,
+            "name": {
+              "th": "โคกตูม",
+              "en": "Khok Tum"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.421,
+            "long": 100.784,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190305,
+            "zip_code": 18230,
+            "name": {
+              "th": "โคกแย้",
+              "en": "Khok Yae"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.387,
+            "long": 100.928,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190306,
+            "zip_code": 18230,
+            "name": {
+              "th": "บัวลอย",
+              "en": "Bua Loi"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.404,
+            "long": 100.851,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190307,
+            "zip_code": 18140,
+            "name": {
+              "th": "ไผ่ต่ำ",
+              "en": "Phai Tam"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.326,
+            "long": 100.834,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190308,
+            "zip_code": 18250,
+            "name": {
+              "th": "โพนทอง",
+              "en": "Phon Thong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.425,
+            "long": 100.813,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190309,
+            "zip_code": 18230,
+            "name": {
+              "th": "ห้วยขมิ้น",
+              "en": "Huai Khamin"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.381,
+            "long": 100.871,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190310,
+            "zip_code": 18230,
+            "name": {
+              "th": "ห้วยทราย",
+              "en": "Huai Sai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.42,
+            "long": 100.933,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190311,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองไข่น้ำ",
+              "en": "Nong Khai Nam"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.36,
+            "long": 100.878,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190312,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองแขม",
+              "en": "Nong Khaem"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.339,
+            "long": 100.797,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190313,
+            "zip_code": 18230,
+            "name": {
+              "th": "หนองจิก",
+              "en": "Nong Chik"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.441,
+            "long": 100.866,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190314,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองจรเข้",
+              "en": "Nong Chorakhe"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.334,
+            "long": 100.907,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190315,
+            "zip_code": 18230,
+            "name": {
+              "th": "หนองนาก",
+              "en": "Nong Nak"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.444,
+            "long": 100.891,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190316,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองปลาหมอ",
+              "en": "Nong Pla Mo"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.369,
+            "long": 100.845,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190317,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองปลิง",
+              "en": "Nong Pling"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.37,
+            "long": 100.829,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190318,
+            "zip_code": 18140,
+            "name": {
+              "th": "หนองโรง",
+              "en": "Nong Rong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1903,
+            "lat": 14.279,
+            "long": 100.865,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1904,
+        "name": {
+          "th": "วิหารแดง",
+          "en": "Wihan Daeng"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190401,
+            "zip_code": 18150,
+            "name": {
+              "th": "หนองหมู",
+              "en": "Nong Mu"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.288,
+            "long": 100.932,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190402,
+            "zip_code": 18150,
+            "name": {
+              "th": "บ้านลำ",
+              "en": "Ban Lam"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.391,
+            "long": 100.979,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190403,
+            "zip_code": 18150,
+            "name": {
+              "th": "คลองเรือ",
+              "en": "Khlong Ruea"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.366,
+            "long": 101.032,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190404,
+            "zip_code": 18150,
+            "name": {
+              "th": "วิหารแดง",
+              "en": "Wihan Daeng"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.313,
+            "long": 100.99,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190405,
+            "zip_code": 18150,
+            "name": {
+              "th": "หนองสรวง",
+              "en": "Nong Suang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.34,
+            "long": 100.983,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190406,
+            "zip_code": 18150,
+            "name": {
+              "th": "เจริญธรรม",
+              "en": "Charoen Tham"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1904,
+            "lat": 14.387,
+            "long": 101.006,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1905,
+        "name": {
+          "th": "หนองแซง",
+          "en": "Nong Saeng"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190501,
+            "zip_code": 18170,
+            "name": {
+              "th": "หนองแซง",
+              "en": "Nong Saeng"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.51,
+            "long": 100.759,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190502,
+            "zip_code": 18170,
+            "name": {
+              "th": "หนองควายโซ",
+              "en": "Nong Khwai So"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.487,
+            "long": 100.795,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190503,
+            "zip_code": 18170,
+            "name": {
+              "th": "หนองหัวโพ",
+              "en": "Nong Hua Pho"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.483,
+            "long": 100.817,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190504,
+            "zip_code": 18170,
+            "name": {
+              "th": "หนองสีดา",
+              "en": "Nong Sida"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.515,
+            "long": 100.841,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190505,
+            "zip_code": 18170,
+            "name": {
+              "th": "หนองกบ",
+              "en": "Nong Kop"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.456,
+            "long": 100.776,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190506,
+            "zip_code": 18170,
+            "name": {
+              "th": "ไก่เส่า",
+              "en": "Kai Sao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.516,
+            "long": 100.793,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190507,
+            "zip_code": 18170,
+            "name": {
+              "th": "โคกสะอาด",
+              "en": "Khok Sa-at"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.456,
+            "long": 100.802,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190508,
+            "zip_code": 18170,
+            "name": {
+              "th": "ม่วงหวาน",
+              "en": "Muang Wan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": 14.476,
+            "long": 100.836,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190509,
+            "zip_code": 18170,
+            "name": {
+              "th": "เขาดิน",
+              "en": "Khao Din"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1905,
+            "lat": null,
+            "long": null,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1906,
+        "name": {
+          "th": "บ้านหมอ",
+          "en": "Ban Mo"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190601,
+            "zip_code": 18130,
+            "name": {
+              "th": "บ้านหมอ",
+              "en": "Ban Mo"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.616,
+            "long": 100.724,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190602,
+            "zip_code": 18130,
+            "name": {
+              "th": "บางโขมด",
+              "en": "Bang Khamot"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.591,
+            "long": 100.742,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190603,
+            "zip_code": 18130,
+            "name": {
+              "th": "สร่างโศก",
+              "en": "Sang Sok"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.622,
+            "long": 100.754,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190604,
+            "zip_code": 18130,
+            "name": {
+              "th": "ตลาดน้อย",
+              "en": "Talat Noi"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.643,
+            "long": 100.716,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190605,
+            "zip_code": 18130,
+            "name": {
+              "th": "หรเทพ",
+              "en": "Horathep"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.628,
+            "long": 100.67,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190606,
+            "zip_code": 18130,
+            "name": {
+              "th": "โคกใหญ่",
+              "en": "Khok Yai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.606,
+            "long": 100.677,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190607,
+            "zip_code": 18130,
+            "name": {
+              "th": "ไผ่ขวาง",
+              "en": "Phai Khwang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.579,
+            "long": 100.648,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190608,
+            "zip_code": 18270,
+            "name": {
+              "th": "บ้านครัว",
+              "en": "Ban Khrua"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.584,
+            "long": 100.767,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190609,
+            "zip_code": 18130,
+            "name": {
+              "th": "หนองบัว",
+              "en": "Nong Bua"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1906,
+            "lat": 14.618,
+            "long": 100.774,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1907,
+        "name": {
+          "th": "ดอนพุด",
+          "en": "Don Phut"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190701,
+            "zip_code": 18210,
+            "name": {
+              "th": "ดอนพุด",
+              "en": "Don Phut"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1907,
+            "lat": 14.596,
+            "long": 100.621,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190702,
+            "zip_code": 18210,
+            "name": {
+              "th": "ไผ่หลิ่ว",
+              "en": "Phai Lio"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1907,
+            "lat": 14.625,
+            "long": 100.632,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190703,
+            "zip_code": 18210,
+            "name": {
+              "th": "บ้านหลวง",
+              "en": "Ban Luang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1907,
+            "lat": 14.571,
+            "long": 100.62,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190704,
+            "zip_code": 18210,
+            "name": {
+              "th": "ดงตะงาว",
+              "en": "Dong Ta-ngao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1907,
+            "lat": 14.624,
+            "long": 100.599,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1908,
+        "name": {
+          "th": "หนองโดน",
+          "en": "Nong Don"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190801,
+            "zip_code": 18190,
+            "name": {
+              "th": "หนองโดน",
+              "en": "Nong Don"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1908,
+            "lat": 14.688,
+            "long": 100.693,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190802,
+            "zip_code": 18190,
+            "name": {
+              "th": "บ้านกลับ",
+              "en": "Ban Klap"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1908,
+            "lat": 14.73,
+            "long": 100.684,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190803,
+            "zip_code": 18190,
+            "name": {
+              "th": "ดอนทอง",
+              "en": "Don Thong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1908,
+            "lat": 14.664,
+            "long": 100.654,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190804,
+            "zip_code": 18190,
+            "name": {
+              "th": "บ้านโปร่ง",
+              "en": "Ban Prong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1908,
+            "lat": 14.716,
+            "long": 100.734,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1909,
+        "name": {
+          "th": "พระพุทธบาท",
+          "en": "Phra Phutthabat"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 190901,
+            "zip_code": 18120,
+            "name": {
+              "th": "พระพุทธบาท",
+              "en": "Phra Phutthabat"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.732,
+            "long": 100.782,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190902,
+            "zip_code": 18120,
+            "name": {
+              "th": "ขุนโขลน",
+              "en": "Khun Khlon"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.713,
+            "long": 100.831,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190903,
+            "zip_code": 18120,
+            "name": {
+              "th": "ธารเกษม",
+              "en": "Than Kasem"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.763,
+            "long": 100.812,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190904,
+            "zip_code": 18120,
+            "name": {
+              "th": "นายาว",
+              "en": "Na Yao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.768,
+            "long": 100.763,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190905,
+            "zip_code": 18120,
+            "name": {
+              "th": "พุคำจาน",
+              "en": "Phu Kham Chan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.744,
+            "long": 100.847,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190906,
+            "zip_code": 18120,
+            "name": {
+              "th": "เขาวง",
+              "en": "Khao Wong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.679,
+            "long": 100.83,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190907,
+            "zip_code": 18120,
+            "name": {
+              "th": "ห้วยป่าหวาย",
+              "en": "Huai Pa Wai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.638,
+            "long": 100.83,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190908,
+            "zip_code": 18120,
+            "name": {
+              "th": "พุกร่าง",
+              "en": "Phu Krang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": 14.682,
+            "long": 100.784,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 190909,
+            "zip_code": 18120,
+            "name": {
+              "th": "หนองแก",
+              "en": "Nong Kae"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1909,
+            "lat": null,
+            "long": null,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1910,
+        "name": {
+          "th": "เสาไห้",
+          "en": "Sao Hai"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 191001,
+            "zip_code": 18160,
+            "name": {
+              "th": "เสาไห้",
+              "en": "Sao Hai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.538,
+            "long": 100.85,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191002,
+            "zip_code": 18160,
+            "name": {
+              "th": "บ้านยาง",
+              "en": "Ban Yang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.582,
+            "long": 100.816,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191003,
+            "zip_code": 18160,
+            "name": {
+              "th": "หัวปลวก",
+              "en": "Hua Pluak"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.615,
+            "long": 100.844,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191004,
+            "zip_code": 18160,
+            "name": {
+              "th": "งิ้วงาม",
+              "en": "Ngio Ngam"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.59,
+            "long": 100.851,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191005,
+            "zip_code": 18160,
+            "name": {
+              "th": "ศาลารีไทย",
+              "en": "Sala Ri Thai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.565,
+            "long": 100.848,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191006,
+            "zip_code": 18160,
+            "name": {
+              "th": "ต้นตาล",
+              "en": "Ton Tan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.574,
+            "long": 100.885,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191007,
+            "zip_code": 18160,
+            "name": {
+              "th": "ท่าช้าง",
+              "en": "Tha Chang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.586,
+            "long": 100.863,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191008,
+            "zip_code": 18160,
+            "name": {
+              "th": "พระยาทด",
+              "en": "Phraya Thot"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.572,
+            "long": 100.871,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191009,
+            "zip_code": 18160,
+            "name": {
+              "th": "ม่วงงาม",
+              "en": "Muang Ngam"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.544,
+            "long": 100.807,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191010,
+            "zip_code": 18160,
+            "name": {
+              "th": "เริงราง",
+              "en": "Roeng Rang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.558,
+            "long": 100.786,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191011,
+            "zip_code": 18160,
+            "name": {
+              "th": "เมืองเก่า",
+              "en": "Mueang Kao"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.54,
+            "long": 100.825,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191012,
+            "zip_code": 18160,
+            "name": {
+              "th": "สวนดอกไม้",
+              "en": "Suan Dok Mai"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1910,
+            "lat": 14.54,
+            "long": 100.868,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1911,
+        "name": {
+          "th": "มวกเหล็ก",
+          "en": "Muak Lek"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 191101,
+            "zip_code": 18180,
+            "name": {
+              "th": "มวกเหล็ก",
+              "en": "Muak Lek"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 14.705,
+            "long": 101.151,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191102,
+            "zip_code": 18180,
+            "name": {
+              "th": "มิตรภาพ",
+              "en": "Mittraphap"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 14.474,
+            "long": 101.213,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191104,
+            "zip_code": 18180,
+            "name": {
+              "th": "หนองย่างเสือ",
+              "en": "Nong Yang Suea"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 14.789,
+            "long": 101.27,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191105,
+            "zip_code": 30130,
+            "name": {
+              "th": "ลำสมพุง",
+              "en": "Lam Somphung"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 15.007,
+            "long": 101.381,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2026-10-28T00:00:00.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191107,
+            "zip_code": 30130,
+            "name": {
+              "th": "ลำพญากลาง",
+              "en": "Lam Phaya Klang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 14.871,
+            "long": 101.367,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2026-10-28T00:00:00.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191109,
+            "zip_code": 18220,
+            "name": {
+              "th": "ซับสนุ่น",
+              "en": "Sap Sanun"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1911,
+            "lat": 14.932,
+            "long": 101.309,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1912,
+        "name": {
+          "th": "วังม่วง",
+          "en": "Wang Muang"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 191201,
+            "zip_code": 18220,
+            "name": {
+              "th": "แสลงพัน",
+              "en": "Salaeng Phan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1912,
+            "lat": 14.745,
+            "long": 101.116,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191202,
+            "zip_code": 18220,
+            "name": {
+              "th": "คำพราน",
+              "en": "Kham Phran"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1912,
+            "lat": 14.818,
+            "long": 101.132,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191203,
+            "zip_code": 18220,
+            "name": {
+              "th": "วังม่วง",
+              "en": "Wang Muang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1912,
+            "lat": 14.861,
+            "long": 101.151,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      },
+      {
+        "id": 1913,
+        "name": {
+          "th": "เฉลิมพระเกียรติ",
+          "en": "Chaloem Phra Kiat"
+        },
+        "prefix": {
+          "th": "อำเภอ",
+          "en": "Amphoe"
+        },
+        "province_id": 10,
+        "created_at": "2019-08-09T03:33:09.000+07:00",
+        "updated_at": "2025-09-20T06:31:26.000+07:00",
+        "deleted_at": null,
+        "sub_districts": [
+          {
+            "id": 191301,
+            "zip_code": 18000,
+            "name": {
+              "th": "เขาดินพัฒนา",
+              "en": "Khao Din Phatthana"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.612,
+            "long": 100.906,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191302,
+            "zip_code": 18000,
+            "name": {
+              "th": "บ้านแก้ง",
+              "en": "Ban Kaeng"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.582,
+            "long": 100.936,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191303,
+            "zip_code": 18000,
+            "name": {
+              "th": "ผึ้งรวง",
+              "en": "Phueng Ruang"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.607,
+            "long": 100.931,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191304,
+            "zip_code": 18240,
+            "name": {
+              "th": "พุแค",
+              "en": "Phu Khae"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.656,
+            "long": 100.905,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191305,
+            "zip_code": 18000,
+            "name": {
+              "th": "ห้วยบง",
+              "en": "Huai Bong"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.626,
+            "long": 100.877,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          },
+          {
+            "id": 191306,
+            "zip_code": 18240,
+            "name": {
+              "th": "หน้าพระลาน",
+              "en": "Na Phra Lan"
+            },
+            "prefix": {
+              "th": "ตำบล",
+              "en": "Tambon"
+            },
+            "district_id": 1913,
+            "lat": 14.713,
+            "long": 100.904,
+            "created_at": "2019-08-09T03:33:09.000+07:00",
+            "updated_at": "2025-09-20T06:31:26.000+07:00",
+            "deleted_at": null
+          }
+        ]
+      }
+    ]
+  }
+]

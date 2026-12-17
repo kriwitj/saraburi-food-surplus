@@ -1,36 +1,350 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Saraburi Food Surplus (สระบุรีฟู้ดเซอร์พลัส)
 
-## Getting Started
+เว็บแอปพลิเคชัน Mobile-First สำหรับรับอาหารส่วนเกิน ตรวจ Food Safety จัดการคลังรายบุคคล โอนให้เครือข่าย และส่งมอบให้กลุ่มเปราะบางในจังหวัดสระบุรี พร้อม Dashboard และรายงาน CSV
 
-First, run the development server:
+โครงการโดยสำนักงานสถิติจังหวัดสระบุรี ภายใต้กรอบ Saraburi Sandbox, PPP Partnerships และ Low Carbon City เป้าหมายตามเอกสารโครงการคือ 13 อำเภอและ 104 สาขา
+
+## สถานะฟีเจอร์
+
+- Login ด้วยชื่อผู้ใช้และรหัสผ่านที่แฮชด้วย scrypt ไม่มีบัญชีหรือรหัสผ่านเริ่มต้น
+- Session ใน PostgreSQL อายุ 12 ชั่วโมง เก็บเฉพาะ token hash ใช้ cookie แบบ HttpOnly/SameSite และ Secure ใน production ออกจากระบบแล้วเพิกถอน session ฝั่งเซิร์ฟเวอร์
+- ยกเลิกแถบสลับบทบาทและ API เลือกผู้ใช้ ไม่ยอมรับ `x-user-id` หรือ cookie `sfs_user_id` เป็นหลักฐานการเข้าสู่ระบบ
+- ตรวจสิทธิ์บทบาทและพื้นที่สำหรับรับเข้า โอน และส่งมอบ รายงานของเจ้าหน้าที่จำกัดตามรายการที่เกี่ยวข้อง แอดมินอำเภอดูพื้นที่ตนเอง แอดมินจังหวัดดูภาพรวม
+- เปิดกล้องหลังมือถือสแกนบาร์โค้ดจริงผ่าน ZXing พร้อมช่องกรอกเลข/เครื่องอ่านบาร์โค้ด หากไม่พบสินค้า สามารถเพิ่มข้อมูลสินค้าได้
+- ถ่ายรูปหรือเลือกไฟล์จริง อัปโหลด JPEG/PNG/WebP ไม่เกิน 10 MB จัดเก็บใน PostgreSQL ตรวจรูปจริงและแปลงเป็น JPEG พร้อมลบ EXIF/GPS ก่อนบันทึก รูปผูกกับเจ้าของและประเภทงาน
+- บังคับรูปหลักฐานเมื่อรับอาหารและส่งมอบ ยกเว้นบันทึกวันที่ไม่มีสินค้า
+- รับ โอน และส่งมอบบางส่วนได้ ใช้ transaction, row lock และ idempotency key ป้องกันการทำรายการซ้ำ
+- คิวรอส่งแยกตามบัญชี เก็บคำขอที่ส่งไม่สำเร็จไว้และมีปุ่มลองส่งอีกครั้ง รูปต้องอัปโหลดสำเร็จก่อนเก็บคำขอเข้าคิว ยังไม่ใช่ระบบออฟไลน์เต็มรูปแบบ
+
+กล้องมือถือและการเข้าใช้งาน production ต้องเปิดผ่าน **HTTPS** (`localhost` ใช้ทดสอบในเครื่องได้) การเปิดด้วย IP ผ่าน HTTP บนมือถืออาจไม่สามารถขอสิทธิ์กล้องได้
+
+## ข้อมูลสาขาและพื้นที่จริง
+
+ข้อมูลมาตรฐานพร้อมที่มาอยู่ที่ [db/data/master-data.json](db/data/master-data.json):
+
+| ข้อมูล | จำนวน | ที่มาและข้อจำกัด |
+| --- | ---: | --- |
+| อำเภอ | 13 | จับคู่รหัสพื้นที่สระบุรีกับโครงสร้างฐานข้อมูลเดิม |
+| ตำบล | 111 | [thai-province-data](https://github.com/kongvut/thai-province-data), ใบอนุญาต MIT |
+| หมู่บ้าน/ชุมชน | 1,068 | [บัญชีข้อมูลภาครัฐจากกรมการปกครอง](https://gdcatalog.go.th/dataset/gdpublish-114/resource/24a212e6-03b8-4d6c-b66f-6772d3bcba64), ครบ 13 อำเภอและ 111 ตำบลในชุดข้อมูลที่ดาวน์โหลด |
+| สาขาที่เปิดใช้งาน | 108 | กรองสถานะในโครงการเป็น “เปิดใช้งาน” และจังหวัดสระบุรี จากชีต `ข้อมูลสาขา_7-11_ทั้งหมด` ครบ 13 อำเภอ |
+
+**ทะเบียนสาขาปัจจุบัน** พบ 108 สาขาที่เปิดใช้งาน อีก 96 สาขารอตรวจสอบหรือเพิ่มใหม่ 1 สาขาปิดถาวร และ 2 สาขาอยู่นอกจังหวัด หากต้องการปรับเฉพาะสถานะในฐานข้อมูลที่มีทะเบียนเดิมแล้ว ใช้ `node scripts/import-master-data.mjs --apply --branch-status-only` ส่วนการสร้างชุดข้อมูลจากไฟล์ต้นทางใช้ `node scripts/prepare-branch-master.mjs <workbook.xlsx>`
+
+ทะเบียนหมู่บ้าน/ชุมชนเป็น snapshot ของแหล่งข้อมูล ไม่ใช่การรับรองว่าตรงทะเบียนปัจจุบันทุกแห่ง บางรหัสเป็นชุมชนเมือง จึงเก็บชื่อและรหัสต้นทางโดยไม่อนุมานเลขหมู่จากท้ายรหัส ควรให้หน่วยงานพื้นที่ตรวจสอบก่อนใช้งานภาคสนาม
+
+การนำเข้าทำใน transaction และรันซ้ำได้ ไม่ลบประวัติเดิม รายการสาธิตเดิมถูกปิดการใช้งานจากตัวเลือกเมื่อแทนที่ด้วยทะเบียนจริง ข้อมูลที่มาต้นทางและ SHA-256 ของไฟล์ Excel อยู่ใน manifest
+
+[คู่มือ Skeleton และปุ่มแสดงสถานะสำหรับ Field, Store และ Desktop](docs/loading-ux.md)
+
+[คู่มือแจ้งอาหารหลายรอบ จัดลำดับผู้ติดต่อ และเลือกใบแจ้งตอนรับเข้า](docs/store-multiple-declarations.md)
+
+## รันเว็บและฐานข้อมูลด้วย Docker
+
+Docker Compose เลือกชุดบริการตาม `.env` ที่รากโครงการ เครื่องพัฒนาใช้ค่าเดิมโดยไม่ต้องสร้าง `.env` ส่วนเซิร์ฟเวอร์ให้ทำตาม [วิธีติดตั้ง Production](#production) แนะนำให้ใช้คนละโฟลเดอร์เพื่อแยกค่าตั้งต้นและข้อมูลลับ
+
+### Local: hot reload
+
+```bash
+docker compose up -d --build
+```
+
+เปิด [http://localhost:3000/login](http://localhost:3000/login) จะได้ทั้ง `web` (Next.js development) และ `postgres` พร้อม migration อัตโนมัติ แก้ไฟล์ในเครื่องแล้วเว็บโหลดใหม่ได้ `node_modules` และ `.next` แยกไว้ใน Docker volumes เพื่อไม่ปะปนกับไฟล์ Windows
+
+```bash
+docker compose logs -f web
+docker compose exec web npm run data:import
+# เพิ่ม -- --branches เฉพาะเมื่อยืนยันชุดสาขาแล้ว
+docker compose down
+```
+
+หากพอร์ต 3000 ถูกใช้อยู่ ใน PowerShell กำหนด `$env:APP_PORT='3001'` ก่อนรัน Compose แล้วเปิด `http://localhost:3001/login` การหยุดด้วย `down` เก็บข้อมูลฐานข้อมูลไว้
+
+ทดสอบมือถือบน Wi-Fi เดียวกัน ให้ใช้ IPv4 ของเครื่องจาก `ipconfig` แล้วกำหนด Origin ก่อนสร้าง container ใหม่ เช่น:
+
+```powershell
+$env:APP_ORIGIN = 'http://192.168.1.188:3000'
+docker compose up -d --force-recreate web
+```
+
+เปิด `http://192.168.1.188:3000` จากมือถือ ส่วนเครื่องคอมพิวเตอร์ยังใช้ `http://localhost:3000` หรือ `http://127.0.0.1:3000` ได้ผ่าน `APP_ALLOWED_ORIGINS` ของ Compose local (ใช้เฉพาะ development) หาก IP เปลี่ยนให้กำหนดใหม่ กล้องสแกนสดต้องใช้ HTTPS ที่มือถือเชื่อถือ การ Login ต้องส่งด้วยฟอร์ม ไม่ใส่ชื่อผู้ใช้หรือรหัสผ่านใน URL
+
+สร้างบัญชีบุคลากรตามหัวข้อด้านล่าง โดยวาง JSON โปรไฟล์ในโฟลเดอร์โครงการ แล้วรันใน container:
+
+```powershell
+$env:SFS_INITIAL_PASSWORD = Read-Host 'รหัสผ่านเริ่มต้นอย่างน้อย 12 ตัวอักษร' -MaskInput
+docker compose exec -e SFS_INITIAL_PASSWORD web npm run user:create -- db/data/staff-profile.json
+Remove-Item Env:SFS_INITIAL_PASSWORD
+```
+
+ตัวอย่างนี้ใช้ PowerShell 7 ขึ้นไป ให้คัดลอก `db/data/staff-profile.example.json` เป็น `db/data/staff-profile.json` และแก้เป็นข้อมูลเจ้าหน้าที่จริงก่อนสร้างบัญชี
+
+### ติดตั้งบน iOS / Android แบบ PWA
+
+Splash อยู่ที่ `/homescreen` แยกจาก Landing `/` และ Login `/login` โดยใช้ `public/images/load-page-init.jpeg` พร้อมแถบโหลดไล่สีและ fade เส้นทางเข้าใช้งานคือ Landing → Home Screen → `/workspace` → Login (หรือพื้นที่ทำงานหาก Login แล้ว) ส่งต่อ `?view=field` / `?view=desktop` ได้ แสดงอย่างน้อยประมาณ 1.1 วินาที มี timeout 6.5 วินาที รองรับ reduced motion และมีลิงก์เข้าใช้งานด้วยตนเองหากปิด JavaScript ไม่แสดง Splash ตอนเปิด Landing, เปิด Login โดยตรง หรือสลับเมนู
+
+สำหรับทดสอบกล้อง/GPS บนมือถือผ่าน Wi-Fi ให้รัน `./scripts/start-local-https.ps1 -LanIp 192.168.1.188` แล้วติดตั้งและเชื่อถือ CA บนอุปกรณ์ตาม [คู่มือ HTTPS local](docs/local-https.md) เว็บเปิดที่ `https://192.168.1.188:8443` ใช้ Compose override เฉพาะ local และฐานข้อมูลเดิม
+
+รายละเอียด UX หน้าสต็อก แท็บตั้งค่า พิกัดสาขา และสาขาใกล้ฉัน พร้อม SQL/TypeScript และ checklist อยู่ใน [คู่มือส่วนต่อขยายหน้างาน](docs/field-ux-settings-nearby.md)
+
+ระบบมี Web App Manifest ที่ `/manifest.webmanifest`, ไอคอน 192/512 px และ Apple Touch Icon เปิดแบบ `standalone` จากหน้าจอหลัก โดยเริ่มที่ `/homescreen?view=field` และใช้บัญชีเดิม หน้า `/install` มีคู่มือติดตั้งทั้งสองระบบ เข้าจากลิงก์ “เพิ่มแอปลงหน้าจอหลัก” ในหน้าปฏิบัติงานได้
+
+หน้า `/install` แสดงเมนูล่าง 5 แท็บบนมือถือ โดยเลือกแท็บตั้งค่า เมื่อ Login แล้วใช้กรอบแอปเดียวกับหน้าปฏิบัติงานและเลื่อนเฉพาะเนื้อหาคู่มือ ส่วนผู้ที่ยังไม่ Login อ่านคู่มือได้โดยไม่ต้องเข้าสู่ระบบ
+
+- iOS/iPadOS: Safari → แชร์ → เพิ่มไปยังหน้าจอโฮม → เปิดเป็นเว็บแอป (หากมี) → เพิ่ม
+- Android: Chrome → เมนู ⋮ → ติดตั้งแอป หรือเพิ่มลงในหน้าจอหลักแล้วเลือกติดตั้ง
+
+เปิดจากไอคอนที่ติดตั้งเพื่อซ่อนแถบที่อยู่ แถบสถานะของระบบยังแสดงตามปกติ ใช้ HTTPS ที่อุปกรณ์เชื่อถือสำหรับการติดตั้งที่รองรับทั้งสองระบบและกล้องสแกนสด HTTP ผ่าน IP เช่น `192.168.1.188` ไม่ใช่ secure context ของมือถือ หากทดสอบใน LAN ด้วยใบรับรองภายใน ต้องติดตั้งและเชื่อถือ CA บนอุปกรณ์ก่อน การเปลี่ยนโดเมนหรือ Origin อาจต้องติดตั้งแอปใหม่และ Login ใหม่
+
+ไม่มี service worker แคชหน้า/API ส่วนตัว การติดตั้งไม่ได้เพิ่มโหมดออฟไลน์ทั้งระบบ ต้องเชื่อมต่อเครือข่ายเพื่อยืนยันการบันทึกข้อมูล ไอคอนต้นฉบับเป็น `public/icons/app.svg` สร้างไฟล์ PNG ใหม่ได้ด้วย `node scripts/generate-app-icons.mjs`
+
+### Production
+
+บนเซิร์ฟเวอร์ที่มี Docker Compose ให้เข้าโฟลเดอร์โครงการ สำหรับการติดตั้งครั้งแรกให้คัดลอกไฟล์ตัวอย่างเพียงไฟล์เดียว
+
+```bash
+cp .env.example .env
+chmod 600 .env
+nano .env
+```
+
+กรอกสองค่าต่อไปนี้แล้วบันทึกไฟล์
+
+- `APP_ORIGIN` เป็นโดเมน HTTPS ที่ผู้ใช้เปิดจริง เช่น `https://food.example.org` ระบุพอร์ตด้วยหากใช้พอร์ตอื่นนอกจาก 443 และไม่ใส่ path หรือ / ท้ายโดเมน
+- `POSTGRES_PASSWORD` เป็นรหัสผ่านฐานข้อมูล สร้างได้ด้วย `openssl rand -hex 32` โดยใช้ผลลัพธ์ที่ได้ ค่า `DATABASE_URL` อ้างอิงรหัสนี้อัตโนมัติ หากต้องใช้รหัสเดิมที่มีอักขระพิเศษ ให้ใส่รหัสจริงใน `POSTGRES_PASSWORD` และระบุ URL ที่เข้ารหัสส่วนรหัสผ่านแบบ percent-encoding ใน `DATABASE_URL`
+
+คง `COMPOSE_FILE=docker-compose.prod.yml` เพื่อให้ Compose เลือก production อัตโนมัติ เปลี่ยน `APP_PORT` เฉพาะเมื่อต้องการใช้พอร์ตอื่น จากนั้นรัน
+
+```bash
+docker compose up -d --build
+```
+
+ตรวจสถานะด้วย `docker compose ps` และดูบันทึกด้วย `docker compose logs -f web` การอัปเดตครั้งถัดไปใช้คำสั่ง up เดิมโดยไม่ต้องคัดลอกไฟล์ซ้ำ เก็บ `.env` ไว้เฉพาะบนเซิร์ฟเวอร์ ไม่ส่งขึ้น Git
+
+**ย้ายจากการตั้งค่าเดิม** หากมี `.env.production` อยู่แล้ว ให้ใช้รหัสเดิมของฐานข้อมูล โดเมน และพอร์ตเดิมใน `.env` การแก้ไฟล์ไม่ได้เปลี่ยนรหัสของ PostgreSQL ใน volume เดิม ชื่อ project ยังคงเป็น `saraburi-food-surplus-prod` เพื่อใช้ข้อมูลเดิม ตรวจว่าตัวแปรใน shell เช่น `COMPOSE_FILE` และ `DATABASE_URL` ไม่ได้ทับค่าในไฟล์
+
+เว็บรัน Next.js standalone ด้วยผู้ใช้ที่ไม่ใช่ root มี healthcheck และรัน migration กับการเตรียมข้อมูลหลักก่อนเปิดเว็บ PostgreSQL ไม่เปิดพอร์ตภายนอก ให้ตั้ง reverse proxy บน host รับ HTTPS ตาม `APP_ORIGIN` แล้วส่งต่อไปที่ `127.0.0.1:3000` หรือพอร์ตที่ตั้งไว้ การ build ต้องเข้าถึง npm registry และ Google Fonts
+
+การติดตั้งใหม่ต้องสร้างบัญชีก่อน Login เตรียมโปรไฟล์ตามหัวข้อบัญชีด้านล่าง ตัวอย่าง Bash สำหรับผู้ดูแลระบบ
+
+```bash
+docker compose cp db/data/admin-profile.json web:/tmp/admin-profile.json
+read -rs -p 'Initial password (12+ characters): ' SFS_INITIAL_PASSWORD
+export SFS_INITIAL_PASSWORD
+docker compose exec -e SFS_INITIAL_PASSWORD web npm run user:create -- /tmp/admin-profile.json
+unset SFS_INITIAL_PASSWORD
+```
+
+คำสั่งดูแลระบบเพิ่มเติม
+
+```bash
+docker compose exec web npm run data:import
+docker compose down
+```
+
+## ติดตั้งและเริ่มใช้งาน
+
+ใช้ Node.js **22.16 ขึ้นไป** (สคริปต์จัดการใช้ `process.loadEnvFile`), npm และ PostgreSQL 16 หรือ Docker Compose
+
+```bash
+npm ci
+docker compose up -d postgres
+```
+
+สร้าง `.env.local` ที่รากโครงการ:
+
+```dotenv
+DATABASE_URL=postgresql://saraburi:saraburi_dev_password@localhost:5432/saraburi_food_surplus
+# ตั้งเป็น URL จริงเมื่อเผยแพร่ รวม scheme และ port หากมี
+APP_ORIGIN=http://localhost:3000
+```
+
+ข้อมูลเชื่อมต่อด้านบนสำหรับพัฒนาในเครื่อง ตั้งรหัสผ่านฐานข้อมูลและ URL ของหน่วยงานก่อนเผยแพร่ `.env.local` ไม่ถูกบันทึกใน Git
+
+ฐานข้อมูลใหม่จาก Compose จะเรียก schema → views → seed → migration เมื่อ volume ว่าง ฐานข้อมูลที่มีอยู่แล้วให้รัน migration เพิ่ม:
+
+```bash
+npm run db:migrate
+npm run data:check
+npm run data:import
+```
+
+`data:import` นำเข้าเฉพาะพื้นที่ สำหรับติดตั้งใหม่ให้นำเข้าทะเบียนสาขาจากไฟล์ด้วย:
+
+```bash
+npm run data:import -- --branches
+```
+
+ถ้ากำหนด `DATABASE_URL` ไม่ถูกต้อง ระบบจะแสดงข้อผิดพลาด ไม่ใช้ข้อมูลสาธิตแทน Login ต้องใช้ฐานข้อมูลจริงเสมอ
+
+### สร้างบัญชีเจ้าหน้าที่
+
+ผู้ดูแลฐานข้อมูลสร้างไฟล์ JSON โปรไฟล์ของบุคลากรจริง เช่น:
+
+```json
+{
+  "code": "staff001",
+  "username": "staff001",
+  "fullName": "ชื่อเจ้าหน้าที่จริง",
+  "role": "BOTH",
+  "districtId": 7,
+  "network": "พชต."
+}
+```
+
+บทบาท: `RECEIVER`, `SENDER`, `BOTH`, `DISTRICT_ADMIN`, `PROVINCE_ADMIN` เจ้าหน้าที่พื้นที่ต้องกำหนด `districtId` (1–13 ตาม `db/seed.sql`) แอดมินจังหวัดใช้ `null` ได้ สร้างบัญชีแรกด้วยวิธีเดียวกันโดยเลือกบทบาทที่รับผิดชอบจริง
+
+กำหนด `SFS_INITIAL_PASSWORD` เป็นรหัสผ่านอย่างน้อย 12 ตัวอักษรผ่าน environment ของ shell แล้วรัน:
+
+```bash
+npm run user:create -- path/to/staff-profile.json
+```
+
+ลบตัวแปรรหัสผ่านออกจาก shell หลังใช้ สคริปต์ไม่แสดงรหัสผ่านและเก็บเฉพาะ hash ในฐานข้อมูล โปรไฟล์ใน seed ยังเป็นตัวอย่างและไม่มีรหัสผ่าน ห้ามใช้แทนรายชื่อบุคลากรจริง
+
+สำหรับตั้งหรือรีเซ็ตรหัสผ่านให้ผู้ใช้ที่มีอยู่แล้ว กำหนด environment รหัสผ่านเช่นเดิมแล้วรัน:
+
+```bash
+npm run user:login -- staff001 staff001
+```
+
+อาร์กิวเมนต์คือ `users.code` และชื่อ Login การรีเซ็ตรหัสผ่านจะเพิกถอน session เดิมของบัญชีนั้น
+
+### เปิดแอปและตรวจสอบ
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# เปิด http://localhost:3000/login
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```bash
+npm test
+npm run lint
+npm run build
+npm run test:integration
+npm run start
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Integration test ใช้ production build สร้างฐานข้อมูลชั่วคราวชื่อ `sfs_field_test_*` แยกจากฐานข้อมูลแอป เปิดเซิร์ฟเวอร์ทดสอบพอร์ต 3197 แล้วล้างเฉพาะฐานข้อมูลนั้น ผู้ใช้ PostgreSQL ที่รันทดสอบต้องมีสิทธิ์สร้างฐานข้อมูล
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+ก่อนใช้หน้างานจริงให้ทดสอบกล้องและการเลือกรูปบนอุปกรณ์ iOS/Android เป้าหมายผ่าน HTTPS การทดสอบอัตโนมัติไม่ได้ยืนยันสิทธิ์กล้องหรือความคมชัดบนมือถือจริง
 
-## Learn More
+## ขั้นตอนหน้างาน
 
-To learn more about Next.js, take a look at the following resources:
+```mermaid
+flowchart LR
+  A[Login] --> B[เลือกสาขาและตรวจ Food Safety]
+  B --> C[สแกนสินค้าและแนบรูปรับ]
+  C --> D[คลังรายบุคคล]
+  D --> E[โอนให้ผู้ส่งในพื้นที่]
+  D --> F[ส่งมอบด้วยตนเอง]
+  E --> F
+  F --> G[เลือกชุมชน จำนวนคน/ครัวเรือน และรูปส่งมอบ]
+  G --> H[ตัดสต็อกและสรุปรายงาน]
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+อาหารไม่ผ่านเกณฑ์จะไม่รับเข้าสต็อกที่ส่งต่อได้ ต้องดำเนินการคืนตามกระบวนการโครงการ วันไม่มีสินค้าบันทึกแยกได้จาก Desktop ที่ `/operations/receive` โดยไม่สร้างสต็อก
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## เจ้าหน้าที่ร้าน 7-Eleven และการรับมอบ
 
-## Deploy on Vercel
+ผู้ดูแลจังหวัดเข้า `/admin/users` → **เจ้าหน้าที่สถานประกอบการ (7-Eleven)** → **+ เพิ่มผู้ใช้** แล้วเลือกสาขา กรอกข้อมูลบัญชีและรหัสผ่านอย่างน้อย 12 ตัวอักษร บัญชีร้านใช้หน้า Login เดิมทั้งมือถือและคอมพิวเตอร์ เมื่อเข้าสู่ระบบครั้งแรกให้เปิด **จัดการร้าน** เพิ่มเบอร์สาขาและผู้ติดต่อก่อนแจ้งอาหาร ผู้ติดต่อเป็นรายชื่อสำหรับประสานงาน การเพิ่มรายชื่อไม่สร้างบัญชี Login
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+ฟังก์ชันสำหรับบัญชีร้าน
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **แจ้งอาหารหลายรอบในวันเดียวกัน** จาก `/store` กด **แจ้งอาหารเพิ่มเติม** เพื่อสร้างใบแจ้งแยกแต่ละรอบ แก้ไขใบเดิมได้ระหว่างรอรับ
+- **Wizard 3 ขั้นตอน** ที่ `/store/declare` เริ่มจากเลือกผู้ติดต่อ ระบุอาหารแบบแยกรายการหรือยอดรวม แล้วแนบรูปกองสินค้าและตรวจสรุปก่อนยืนยัน การแก้ไขใบเดิมเริ่มที่ขั้น 2
+- **ป้ายสถานะในประวัติ** ใช้สี ไอคอน และข้อความกำกับแต่ละใบแจ้ง สีเหลืองคือรอเจ้าหน้าที่เข้ารับ สีเขียวคือรับสินค้าแล้ว สีฟ้าคือรับแล้วและมีสินค้าคืน สีแดงคือส่งคืนทั้งหมด และสีเทาคือพ้นวันรับ
+- **ลากจัดลำดับผู้ติดต่อ** ที่ `/store/profile` กดค้างที่จุดจับแล้วลากเพื่อจัดลำดับ ระบบบันทึกเมื่อปล่อย ผู้ติดต่อที่เปิดใช้งานคนแรกเป็นค่าเริ่มต้นของใบแจ้งใหม่
+
+อ่าน [ขั้นตอนใช้งาน หน้าจอ และเงื่อนไขการรับมอบ](docs/store-handover.md) ใช้ `npm run db:migrate` เพื่อใช้ migration ล่าสุดก่อนเปิดฟังก์ชันบนฐานข้อมูลเดิม
+
+[Admin Monitor Logs และแนวทางดูแลข้อมูล](docs/admin-monitor.md) สำหรับผู้ดูแลอำเภอและจังหวัด
+
+## หน้าปฏิบัติงานภาคสนาม
+
+หน้ารับ โอน และส่งมอบซ่อนเมนูล่าง ใช้ปุ่มย้อนกลับด้านบนและแถบคำสั่งด้านล่าง กด **ยืนยันเข้ารับ** ในขั้น 3 เพื่อเปิดหน้าต่างตรวจคุณภาพ อ่านคำเตือน 4 ข้อแล้วกด **ยืนยันและรับเข้า** หรือเลือกส่งคืนทั้งหมดหากไม่ผ่าน ขั้นเช็คสินค้าบนมือถือจะไปต่อได้เมื่อมีสินค้าอย่างน้อย 1 รายการ ประวัติจะแสดงเฉพาะรายการที่เซิร์ฟเวอร์บันทึกแล้ว
+
+สร้างและแก้ไขสินค้าได้โดยไม่ต้องมีรูป รูปสินค้าแยกจากรูปรับและรูปกองสินค้าจากร้าน ดู [การยืนยันคุณภาพและรูปสินค้า](docs/quality-product-images.md) และ [migration 006](db/migrations/006-product-images-quality.sql)
+
+หน้า **สต็อกของฉัน** แสดงสรุปวันนี้ตามเวลาไทย ยอดรับเข้ารวมอาหารที่ผ่านเกณฑ์จากร้านและของที่รับโอน แยกยอดส่งมอบและโอนออก จำนวนคนและครัวเรือนรวมจากรายการที่บัญชีนี้ส่งมอบเอง โดยนับครั้งเดียวต่อการส่งมอบแม้มีหลายสาขา หากส่งให้ผู้รับเดิมหลายครั้งจะนับตามจำนวนครั้งที่บันทึก
+
+ดู [โครงหน้า การตรวจข้อมูล และตัวอย่างโค้ด](docs/field-flow.md)
+
+## หน้าใช้งานและ API
+
+| หน้า | หน้าที่ |
+| --- | --- |
+| `/login` | เข้าสู่ระบบ |
+| `/` | Landing Page สาธารณะ |
+| `/workspace` | เลือกหน้าทำงานตามอุปกรณ์และบทบาท |
+| `/field` | สต็อกคงเหลือและยอดวันนี้ของบัญชีที่เข้าสู่ระบบ |
+| `/store` | แจ้งอาหารเพิ่มหลายรอบและดูป้ายสถานะในประวัติของสาขา |
+| `/store/profile` | จัดการเบอร์สาขาและลากจัดลำดับผู้ติดต่อ |
+| `/store/declare` | แจ้งอาหาร 3 ขั้นตอน รองรับแยกรายการหรือยอดรวม พร้อมรูปกองสินค้า |
+| `/field/receive` | เลือกสาขา → เช็คสินค้า → สรุปและถ่ายรูปรับ → ยืนยันคุณภาพ |
+| `/field/transfer` | โอนให้ผู้ส่ง |
+| `/field/deliver` | [ส่งมอบ 3 ขั้นตอน](docs/delivery-flow.md) |
+| `/field/history` | ประวัติของฉัน กรองประเภทและสถานะได้ ลิงก์เดิม `/field/reports` และ `/reports` จะมาหน้านี้ |
+| `/admin/reports` | รายงานวิเคราะห์และส่งออก Excel ตามสิทธิ์ผู้ดูแล |
+
+| Method | API | หน้าที่ |
+| --- | --- | --- |
+| POST | `/api/auth/login`, `/api/auth/logout` | เข้า/ออกจากระบบ |
+| GET / POST | `/api/store` | ข้อมูลสาขาของบัญชีร้าน บันทึกเบอร์ ผู้ติดต่อ และการแจ้งอาหาร |
+| GET | `/api/bootstrap` | ข้อมูลปฏิบัติงานตามบัญชีและพื้นที่ |
+| GET | `/api/field/history` | ประวัติส่วนตัว แบ่งหน้าละ 20 รายการ รองรับ `kind`, `status` และ `page` |
+| GET / POST | `/api/products` | อ่าน/เพิ่มสินค้า |
+| POST | `/api/photos` | อัปโหลด multipart `file` และ `purpose` (`pickup`/`delivery`/`declaration`/`product`) |
+| GET | `/api/products/images/[id]` | อ่านรูปสินค้าเมื่อเข้าสู่ระบบ |
+| GET | `/api/photos/[id]` | อ่านรูปตามสิทธิ์ของบัญชีและพื้นที่ |
+| POST | `/api/pickups` | รับอาหารหรือบันทึกไม่มีสินค้า |
+| POST | `/api/stock/transfer` | โอนสต็อก |
+| POST | `/api/deliveries` | ส่งมอบและตัดสต็อก |
+| GET | `/api/reports/export` | CSV ภาษาไทย UTF-8 BOM ตามสิทธิ์ |
+
+Mutation API ตรวจ Origin ของเว็บไซต์ คำขอรับ โอน และส่งมอบต้องใช้ `idempotencyKey` แบบ UUID การแนบรูปใช้ `photoUrl` ที่ได้จาก API อัปโหลด ระบบตรวจเจ้าของและประเภทหลักฐานซ้ำฝั่งเซิร์ฟเวอร์
+
+## โครงสร้างและการคำนวณ
+
+- `src/app/(protected)/` — หน้าที่ต้อง Login และ layout ตรวจ session
+- `src/app/api/` — Route Handlers และการตรวจสิทธิ์
+- `src/components/` — หน้าจอมือถือ กล้องสแกน อัปโหลดรูป และคิวรอส่ง
+- `src/lib/auth.ts`, `password.mjs`, `evidence.ts` — session, password hash และตรวจหลักฐาน
+- `src/lib/store.ts`, `db.ts`, `types.ts` — การบันทึก PostgreSQL และชนิดข้อมูล
+- `db/schema.sql`, `views.sql`, `seed.sql` — โครงสร้างและข้อมูลเริ่มต้น
+- `db/migrations/` — migration สำหรับฐานข้อมูลเดิม
+- `db/data/` — ข้อมูลพื้นที่/สาขาที่ตรวจแล้วพร้อมที่มาและใบอนุญาต
+- `scripts/` — migration, สร้าง/รีเซ็ต Login, เตรียม/นำเข้าข้อมูล
+- `tests/` — ทดสอบ password, ความสัมพันธ์ข้อมูล และ workflow ผ่าน HTTP/PostgreSQL
+
+สินค้าแบ่ง 7 หมวด: ผลิตภัณฑ์นม, ผลิตภัณฑ์เบเกอรี่, เครื่องดื่ม, ผลิตภัณฑ์จากสัตว์, ผัก/ผลไม้, อื่นๆ และกากกาแฟสำหรับใส่ดินปลูกต้นไม้
+
+```text
+น้ำหนักรวม (กรัม) = จำนวนชิ้น × น้ำหนักต่อชิ้น
+น้ำหนักรวม (กก.) = กรัม / 1,000
+สต็อกคงเหลือ = รับเข้า + รับโอน − โอนออก − ส่งมอบ
+```
+
+**ข้อสมมติฐาน:** ค่าประมาณลดก๊าซเรือนกระจกยังใช้กิโลกรัม × 1.9 ใน `types.ts` และ `views.sql` ต้องยืนยันแหล่งอ้างอิงก่อนใช้รายงานทางการ รายงานแยกตามสาขา จึงต้องตรวจการรวมจำนวนคน/ครัวเรือนของการส่งมอบครั้งเดียวจากหลายสาขา
+
+ก่อนเผยแพร่ให้กำหนด HTTPS และ APP_ORIGIN ให้ตรงโดเมน สำรองฐานข้อมูลรวมรูปหลักฐาน วางนโยบายสิทธิ์และระยะเวลาเก็บภาพ รวมถึงการล้างรูปที่อัปโหลดแต่ไม่ได้ใช้และ session หมดอายุให้เหมาะกับหน่วยงาน
+
+## Desktop Back-Office & Operations
+
+เพิ่ม Sidebar และหน้าจอจอใหญ่ด้วย Login เดิม: `/admin/dashboard`, `/admin/transactions`, `/admin/products`, `/admin/users`, `/admin/locations`, `/admin/reports` และ `/operations/stock`, `/operations/receive`, `/operations/transfer`, `/operations/deliver`, `/operations/history`
+
+แอดมินจังหวัดสร้างบัญชีเจ้าหน้าที่และกำหนดสิทธิ์ผ่าน `/admin/users` ได้แล้ว ผู้ดูแลอำเภอตรวจ/แก้รายการและ Export เฉพาะพื้นที่ตนเอง ทุกการแก้ไขมีเหตุผลและ Audit Log รายงาน Excel แยกชีตตามเดือนหรืออำเภอ โดยไม่นับคน/ครัวเรือนซ้ำจากหลายสาขา
+
+ดูโครง Wireframe, สิทธิ์, Route Groups, SQL และ Route Handler Export ใน [คู่มือ Desktop Console](docs/desktop-console.md) หลังอัปเดตต้องติดตั้ง dependencies และรัน `npm run db:migrate` หรือ restart Docker local เพื่อใช้ migration ใหม่ ส่วน production ให้ rebuild image
+
+## หน้าแรกและทางเข้าใช้งาน
+
+- `/` เป็น Landing Page สาธารณะ รองรับมือถือ แท็บเล็ต notebook และจอใหญ่ ไม่ต้อง Login และไม่โหลดข้อมูลส่วนบุคคล
+- `/workspace` ตรวจ Login แล้วเลือกหน้าทำงานตามจอ: ต่ำกว่า 1024px ไป `/field`, จอใหญ่ให้เจ้าหน้าที่ไป `/operations/stock` และแอดมินไป `/admin/dashboard`
+- เลือกแบบชัดเจนได้ด้วย `/workspace?view=field` หรือ `/workspace?view=desktop` โดยยังบังคับสิทธิ์เดิม
+- หน้าปฏิบัติงานมือถืออยู่ใต้ `/field/...` ลิงก์เดิม `/receive`, `/transfer`, `/deliver`, `/reports` redirect ไปหน้าใหม่เพื่อรองรับ bookmark เดิม
+- `/admin/locations` แสดงทะเบียนสาขาที่เปิดใช้งาน 108 สาขาตามไฟล์ต้นทาง มีจำนวนตามพื้นที่ ค้นหา กรองอำเภอ และปุ่มรีเฟรช ข้อมูลที่แก้บนเว็บจะอัปเดตตัวเลือกในหน้าปฏิบัติงานด้วย
+
+ทดสอบ Landing, การนำเข้าทะเบียนซ้ำไม่เพิ่มแถว, การแบ่งบทบาท และ redirect ด้วย `npm run test:landing` ทดสอบผ่านเบราว์เซอร์เพิ่มได้โดยกำหนด `SFS_PLAYWRIGHT_MODULE` และ `SFS_BROWSER_EXECUTABLE` ไปยัง Playwright และ Chromium/Edge ที่ติดตั้งไว้
+
+Docker จะเตรียมทะเบียนสาขาและพื้นที่จริงให้ครั้งแรกผ่าน `data:ensure` เฉพาะเมื่อฐานข้อมูลยังว่างหรือมีเพียงสาขาตัวอย่าง เมื่อมีทะเบียนจริงหรือสาขาที่เจ้าหน้าที่สร้างแล้ว จะไม่ import ซ้ำและไม่เปิดสาขาที่ผู้ดูแลปิดไว้กลับเอง

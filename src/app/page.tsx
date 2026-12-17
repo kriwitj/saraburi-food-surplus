@@ -1,69 +1,30 @@
-import Image from "next/image";
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { ArrowRight, ArrowUpRight, Check, Heart, LayoutDashboard, Leaf, MapPin, Menu, PackageCheck, Recycle, ScanLine, ShieldCheck, Smartphone, Sprout, Truck, Users } from 'lucide-react';
+import { AppShowcase } from '@/components/landing/AppShowcase';
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
-}
+export const metadata:Metadata={title:'ส่งต่ออาหารที่มีคุณค่า | Saraburi Food Surplus',description:'ร่วมส่งต่ออาหารส่วนเกินที่ปลอดภัย สู่กลุ่มเปราะบางในจังหวัดสระบุรี ลดขยะอาหาร ดูแลชุมชน และติดตามทุกการส่งต่อผ่าน Saraburi Food Surplus',openGraph:{title:'Saraburi Food Surplus — ทุกมื้อมีคุณค่า',description:'เปลี่ยนอาหารส่วนเกินให้เป็นโอกาส เชื่อมเครือข่ายการส่งต่ออาหารใน 13 อำเภอ จังหวัดสระบุรี',locale:'th_TH',type:'website'}};
+const navigation=[['รู้จักโครงการ','#about'],['ขั้นตอนการส่งต่อ','#workflow'],['สำหรับเจ้าหน้าที่','#access']];
+const steps=[{number:'01',icon:ScanLine,title:'รับอาหารอย่างปลอดภัย',text:'ตรวจคุณภาพอาหาร สแกนบาร์โค้ด และบันทึกหลักฐานการรับจากสาขา',tag:'รับเข้าและตรวจคุณภาพ'},{number:'02',icon:Truck,title:'เชื่อมต่อเครือข่ายในพื้นที่',text:'ดูแลสต็อกในมือ หรือโอนให้เครือข่ายผู้ส่ง เพื่อนำอาหารไปถึงชุมชน',tag:'จัดการคลังและโอนต่อ'},{number:'03',icon:Heart,title:'ส่งถึงมือผู้รับด้วยความใส่ใจ',text:'บันทึกการส่งมอบ จำนวนคนและครัวเรือน พร้อมติดตามผลการช่วยเหลือ',tag:'ส่งมอบและติดตามผล'}];
+export default function LandingPage(){return <div className="landing-page overflow-x-clip bg-[#f7faf6] selection:bg-emerald-200">
+  <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 bg-white p-3 rounded-lg">ข้ามไปเนื้อหาหลัก</a>
+  <header className="sticky top-0 z-40 border-b border-[#dce5d8]/80 bg-[#f7faf6]/95 backdrop-blur-md"><div className="landing-container flex h-20 items-center justify-between gap-3"><Link href="/" aria-label="Saraburi Food Surplus หน้าแรก" className="flex items-center gap-2.5 shrink-0"><span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#126346] text-[#e7f1d5]"><Sprout size={24}/></span><span className="font-semibold text-[#174d39] leading-none text-lg">Saraburi<span className="block mt-1.5 text-[9px] sm:text-[10px] font-medium uppercase tracking-[.16em]">Food Surplus</span></span></Link>
+    <nav aria-label="เมนูหลัก" className="hidden md:flex items-center gap-7 lg:gap-10 text-[13px] text-[#53675b]">{navigation.map(([label,url])=><a href={url} key={url} className="transition hover:text-[#126346]">{label}</a>)}</nav>
+    <div className="flex items-center gap-2"><Link href="/homescreen" className="landing-button landing-button-green !px-3 sm:!px-5 !py-2.5 !text-[11px] sm:!text-xs">เข้าสู่ระบบ <ArrowUpRight size={15}/></Link><details className="relative md:hidden"><summary aria-label="เปิดเมนู" className="list-none cursor-pointer rounded-lg border border-[#dce5d8] p-2.5 text-[#174d39]"><Menu size={20}/></summary><nav aria-label="เมนูมือถือ" className="absolute right-0 top-12 w-56 rounded-2xl bg-white border border-[#dce5d8] p-2 shadow-xl">{navigation.map(([label,url])=><a href={url} key={url} className="block px-4 py-3 text-sm text-[#174d39] rounded-lg hover:bg-emerald-50">{label}</a>)}</nav></details></div>
+  </div></header>
+  <main id="main-content">
+    <section className="landing-container relative py-12 sm:py-16 lg:py-20 grid lg:grid-cols-[1.02fr_1fr] gap-7 lg:gap-4 items-center">
+      <div className="relative z-10"><p className="inline-flex items-center gap-2 rounded-full border border-[#cbdcc2] bg-[#eaf2e3] px-3 py-1.5 text-[10px] sm:text-xs text-[#366848]"><span className="h-1.5 w-1.5 rounded-full bg-[#4d9363]"/>เครือข่ายแบ่งปันอาหาร จังหวัดสระบุรี</p><h1 className="mt-7 font-semibold tracking-[-.045em] leading-[1.23] text-[#173e2c] text-[clamp(2.35rem,4.6vw,4.4rem)]">ส่งต่ออาหาร<br/>ที่มีคุณค่า<span className="text-[#a4b79c]">.</span><br/><span className="text-[#28794f]">เติมรอยยิ้มให้ชุมชน</span></h1><p className="mt-6 max-w-[460px] text-[13px] sm:text-[15px] leading-[1.9] text-[#647366]">เพราะอาหารที่ยังดี ไม่ควรกลายเป็นขยะ<br className="hidden sm:block"/> เราเชื่อมอาหารส่วนเกินที่ปลอดภัย สู่กลุ่มเปราะบางและผู้ด้อยโอกาส ให้ทุกการแบ่งปันสร้างคุณค่าต่อผู้คนและสิ่งแวดล้อม</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Link href="/homescreen" className="landing-button landing-button-green">เข้าใช้งานระบบ <ArrowRight size={17}/></Link><a href="#workflow" className="landing-button landing-button-outline">รู้จักการส่งต่ออาหาร <ArrowUpRight size={16}/></a></div><div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 text-[10px] sm:text-xs text-[#71806e]"><span className="flex items-center gap-1.5"><ShieldCheck size={15} className="text-[#508459]"/>ใส่ใจความปลอดภัยอาหาร</span><span className="flex items-center gap-1.5"><Leaf size={15} className="text-[#508459]"/>ร่วมลดขยะอาหาร</span></div>
+      </div>
+            <AppShowcase/></section>
+    <div className="landing-container pb-14 sm:pb-20"><div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 border-t border-b border-[#dce5d8] py-6"><div className="flex items-center gap-2 text-xs text-[#7b8b76]"><MapPin size={17}/><span>เริ่มต้นที่สระบุรี เติบโตด้วยความร่วมมือ</span></div><div className="flex flex-wrap gap-x-7 gap-y-3 text-xs text-[#536b55]"><span className="font-medium">Saraburi Sandbox</span><span>PPP Partnerships</span><span className="flex gap-1.5 items-center"><Leaf size={14}/>Low Carbon City</span></div></div></div>
+    <section id="about" className="landing-container scroll-mt-28 pb-16 sm:pb-24"><div className="grid lg:grid-cols-[.85fr_1.15fr] gap-8 lg:gap-20 items-start"><div><p className="landing-eyebrow">SHARING MORE THAN FOOD</p><h2 className="landing-heading mt-4">อาหารหนึ่งมื้อ<br/>สร้างคุณค่าได้มากกว่าที่คิด</h2><p className="mt-5 text-sm leading-8 text-[#72806e] max-w-md">สระบุรีฟู้ดเซอร์พลัส นำอาหารส่วนเกินที่ยังมีคุณภาพจากร้าน 7-Eleven เข้าสู่เครือข่ายการส่งต่อในพื้นที่ เพื่อช่วยเหลือผู้คนและลดผลกระทบต่อสิ่งแวดล้อมไปพร้อมกัน</p><div className="flex gap-8 sm:gap-12 mt-8"><div><p className="text-3xl font-medium text-[#216344]">13<span className="ml-2 text-xs font-normal text-[#7d8e77]">อำเภอ</span></p><p className="text-[10px] text-[#8a9783] mt-2">เชื่อมเครือข่ายในจังหวัด</p></div><div className="border-l border-[#d7e1d0] pl-8 sm:pl-12"><p className="text-3xl font-medium text-[#216344]">7<span className="ml-2 text-xs font-normal text-[#7d8e77]">หมวดหมู่</span></p><p className="text-[10px] text-[#8a9783] mt-2">จัดเก็บข้อมูลอย่างเป็นระบบ</p></div></div></div>
+      <div className="grid sm:grid-cols-2 gap-4">{[{icon:Recycle,title:'ลดขยะอาหาร',text:'ใช้อาหารที่ยังปลอดภัยให้เกิดประโยชน์ ก่อนสูญเสียไปอย่างน่าเสียดาย',tone:'bg-[#ecf2e5]'}, {icon:Users,title:'ดูแลผู้คนในชุมชน',text:'ส่งต่อความช่วยเหลือให้กลุ่มเปราะบางและครัวเรือนที่ต้องการ',tone:'bg-[#f5eddf]'}, {icon:ShieldCheck,title:'ปลอดภัยก่อนส่งต่อ',text:'ตรวจคุณภาพ บรรจุภัณฑ์ และการเก็บรักษาในทุกขั้นตอน',tone:'bg-[#f5eddf]'}, {icon:PackageCheck,title:'ติดตามการส่งต่อได้',text:'เชื่อมข้อมูลรับเข้า คลังรายบุคคล โอน และส่งมอบไว้ด้วยกัน',tone:'bg-[#ecf2e5]'}].map(item=><article key={item.title} className="rounded-[22px] border border-[#e1e8da] bg-white p-6 sm:p-7"><div className={`inline-flex p-3 rounded-2xl text-[#4b7954] ${item.tone}`}><item.icon size={22}/></div><h3 className="font-medium text-[#294c36] text-sm mt-5">{item.title}</h3><p className="text-xs leading-6 text-[#85907c] mt-2">{item.text}</p></article>)}</div></div></section>
+    <section id="workflow" className="scroll-mt-20 bg-[#edf3e8] border-y border-[#e2e9dc] py-16 sm:py-24"><div className="landing-container"><div className="text-center max-w-2xl mx-auto"><p className="landing-eyebrow">A SIMPLE WAY TO MAKE A DIFFERENCE</p><h2 className="landing-heading mt-4">ทุกการส่งต่อ เริ่มจาก 3 ขั้นตอน</h2><p className="text-sm leading-7 text-[#7a8974] mt-4">ช่วยให้เจ้าหน้าที่ทำงานได้คล่องตัว และติดตามอาหารได้ตั้งแต่รับเข้าจนถึงมือผู้รับ</p></div><div className="grid md:grid-cols-3 gap-5 mt-10 sm:mt-14">{steps.map(step=><article key={step.number} className="relative rounded-3xl border border-[#dce6d4] bg-[#fbfcf7] p-7 sm:p-8"><div className="flex justify-between items-center"><span className="p-3 rounded-2xl bg-[#e9f1df] text-[#54815c]"><step.icon size={24}/></span><span className="text-4xl font-light text-[#cfddc5]">{step.number}</span></div><h3 className="mt-7 text-base font-medium text-[#2b523a]">{step.title}</h3><p className="mt-3 text-xs leading-7 text-[#83917c]">{step.text}</p><div className="mt-6 pt-4 border-t border-[#e5ecdf] text-[10px] text-[#648562] flex items-center justify-between">{step.tag}<ArrowRight size={15}/></div></article>)}</div></div></section>
+    <section id="access" className="landing-container scroll-mt-28 py-16 sm:py-24"><div className="flex flex-wrap justify-between gap-5 items-end"><div><p className="landing-eyebrow">YOUR WORKSPACE, WHEREVER YOU ARE</p><h2 className="landing-heading mt-4">พร้อมสำหรับทุกคนในเครือข่าย</h2></div><p className="text-xs text-[#85907d] max-w-xs leading-6">ใช้บัญชีเดียวกัน บนมือถือ แท็บเล็ต หรือคอมพิวเตอร์ ระบบแสดงข้อมูลตามหน้าที่และพื้นที่รับผิดชอบ</p></div><div className="grid md:grid-cols-2 gap-5 mt-9"><article className="rounded-3xl border border-[#d8e5cf] bg-[#f0f5ea] p-7 sm:p-9"><Smartphone size={30} strokeWidth={1.5} className="text-[#577e51]"/><h3 className="text-xl font-medium text-[#254e35] mt-5">ปฏิบัติงานภาคสนาม</h3><p className="text-sm leading-7 text-[#7a8b70] mt-3">สำหรับผู้รับอาหาร ผู้ส่งมอบ และเครือข่ายในพื้นที่<br className="hidden sm:block"/> รับเข้า ดูสต็อก โอนต่อ และส่งมอบได้สะดวก</p><div className="flex flex-wrap gap-x-4 gap-y-2 mt-5 text-[10px] text-[#709264]">{['สแกนบาร์โค้ด','ถ่ายรูปหลักฐาน','คลังรายบุคคล'].map(v=><span className="flex items-center gap-1" key={v}><Check size={13}/>{v}</span>)}</div><Link href="/homescreen?view=field" className="inline-flex items-center gap-3 text-sm font-medium text-[#2b663c] mt-8">เข้าใช้งานบนมือถือ / แท็บเล็ต <ArrowUpRight size={18}/></Link></article>
+      <article className="rounded-3xl border border-[#dce4d6] bg-white p-7 sm:p-9"><LayoutDashboard size={30} strokeWidth={1.5} className="text-[#728467]"/><h3 className="text-xl font-medium text-[#254e35] mt-5">บริหารและติดตามภาพรวม</h3><p className="text-sm leading-7 text-[#7a8b70] mt-3">สำหรับเจ้าหน้าที่บนคอมพิวเตอร์และผู้ดูแลระดับอำเภอ–จังหวัด พร้อมข้อมูลเพื่อการประสานงานและตัดสินใจ</p><div className="flex flex-wrap gap-x-4 gap-y-2 mt-5 text-[10px] text-[#829173]">{['Dashboard','ตรวจสอบหลักฐาน','รายงาน Excel'].map(v=><span className="flex items-center gap-1" key={v}><Check size={13}/>{v}</span>)}</div><Link href="/homescreen?view=desktop" className="inline-flex items-center gap-3 text-sm font-medium text-[#2b663c] mt-8">เข้าใช้งาน Desktop Console <ArrowUpRight size={18}/></Link></article></div></section>
+    <section className="landing-container pb-14 sm:pb-20"><div className="relative overflow-hidden rounded-[28px] bg-[#14563d] p-7 sm:p-12 lg:p-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-7"><div className="absolute -right-12 -top-28 h-80 w-80 rounded-full border border-white/10"/><div className="absolute right-8 -bottom-52 h-80 w-80 rounded-full border border-white/10"/><div className="relative"><p className="text-[#afc8a5] text-[10px] uppercase tracking-[.16em]">Together, we can share more.</p><h2 className="text-2xl sm:text-3xl leading-relaxed font-medium text-[#f5f8eb] mt-3">ให้ทุกมื้อที่ยังดี<br className="sm:hidden"/> มีโอกาสไปต่อ</h2><p className="text-xs text-[#aec7aa] mt-3 leading-7">ร่วมดูแลชุมชน ผ่านการส่งต่ออาหารอย่างปลอดภัยและมีความหมาย</p></div><Link href="/homescreen" className="landing-button !bg-[#e5edce] !text-[#2b5335] relative shrink-0">เริ่มใช้งานระบบ <ArrowRight size={17}/></Link></div></section>
+  </main>
+  <footer className="border-t border-[#dfe7d9] bg-[#f0f4eb]"><div className="landing-container py-9 flex flex-col md:flex-row justify-between gap-7"><div className="flex gap-3 items-start"><Sprout className="text-[#54815b] mt-1" size={25}/><div><p className="text-sm font-medium text-[#476948]">Saraburi Food Surplus</p><p className="text-[11px] text-[#84927b] mt-2">สำนักงานสถิติจังหวัดสระบุรี</p></div></div><div className="text-[10px] leading-6 text-[#8c9783] md:text-right"><p>ขับเคลื่อนความร่วมมือภาครัฐ ภาคเอกชน และเครือข่ายชุมชน</p><p>Saraburi Sandbox · PPP Partnerships · Low Carbon City</p><a href="#main-content" className="inline-block mt-2 text-[#587a50] hover:underline">กลับด้านบน ↑</a></div></div></footer>
+</div>;}

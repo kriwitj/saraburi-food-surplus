@@ -1,0 +1,8 @@
+{
+  "code": "admin001",
+  "username": "admin",
+  "fullName": "ชื่อผู้ดูแลระบบ",
+  "role": "PROVINCE_ADMIN",
+  "districtId": null,
+  "network": "จังหวัด"
+}

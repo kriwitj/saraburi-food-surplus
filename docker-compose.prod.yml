@@ -1,0 +1,37 @@
+name: saraburi-food-surplus-prod
+services:
+  web:
+    image: saraburi-food-surplus:production
+    build:
+      context: .
+      target: production
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_PORT:-3000}:3000"
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL with hostname postgres in the production env file}
+      SFS_TRUST_PROXY_CLIENT_IP: ${SFS_TRUST_PROXY_CLIENT_IP:-false}
+      APP_ORIGIN: ${APP_ORIGIN:?Set the public website origin in the production env file}
+    depends_on:
+      postgres:
+        condition: service_healthy
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: saraburi_food_surplus
+      POSTGRES_USER: saraburi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a production database password}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U saraburi -d saraburi_food_surplus"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./db/views.sql:/docker-entrypoint-initdb.d/02-views.sql:ro
+      - ./db/seed.sql:/docker-entrypoint-initdb.d/03-seed.sql:ro
+volumes:
+  pgdata:

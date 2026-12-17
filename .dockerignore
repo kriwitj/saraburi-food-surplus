@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.codex
+.agents
+.aws
+.env
+.env.*
+*.log
+*.tsbuildinfo
+coverage
+tmp
+output
+db/data/*.raw.json
+.local-https

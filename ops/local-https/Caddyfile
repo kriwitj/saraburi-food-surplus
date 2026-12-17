@@ -1,0 +1,38 @@
+{
+  admin off
+  auto_https disable_redirects
+  skip_install_trust
+  # Clients connecting to an IP may omit TLS SNI; Docker hides the external IP.
+  default_sni {$LAN_IP}
+  pki {
+    ca local {
+      name "Saraburi Food Surplus Local CA"
+    }
+  }
+  servers {
+    protocols h1 h2
+  }
+}
+
+https://{$LAN_IP}, https://localhost {
+  tls internal
+  reverse_proxy web:3000 {
+    header_up X-SFS-Client-IP {http.request.remote.host}
+  }
+}
+
+# Bootstrap only: never proxy application traffic over this HTTP port.
+http://:80 {
+  handle /saraburi-local-ca.cer {
+    root * /certs
+    header Content-Type application/x-x509-ca-cert
+    header Cache-Control "no-store"
+    file_server
+  }
+  handle /healthz {
+    respond "ok" 200
+  }
+  handle {
+    redir https://{$LAN_IP}:{$HTTPS_PORT}{uri} 302
+  }
+}
